@@ -25,9 +25,11 @@ USE_SWIFTHEAD=1 vllm serve "$MODEL" --dtype half \
   --max-model-len 4096 --served-model-name swifthead
 ```
 
-To use Packed in an environment without Humming, set `SWIFTHEAD_COARSE_BACKEND=packed`. Set `USE_SWIFTHEAD=0` for the stock baseline. For TP2 or EAGLE3, use the matched ON/OFF [benchmark commands](docs/benchmarking.md).
+The serving defaults are 1.25-bit for the target and 2-bit for the EAGLE3 draft, with 128 candidates per rank. To use Packed in an environment without Humming, set `SWIFTHEAD_COARSE_BACKEND=packed`. Set `USE_SWIFTHEAD=0` for the stock baseline. For TP2 or EAGLE3, use the matched ON/OFF [benchmark commands](docs/benchmarking.md).
 
 ## Serving performance
+
+The reported serving runs below used earlier 2-bit target presets. The new 1.25-bit target default has no corresponding HTTP serving result in this table.
 
 Reported `vllm serve` runs used 1,024 input and 1,024 output tokens per request. Each row compares SwiftHead ON and OFF within the same TP and decode mode. Both sides of the EAGLE3 comparison used EAGLE3. This table selects three concurrency levels from C=1, 2, 4, 8, 16, and 32. Values are aggregate output tokens per second from one reported run per setting.
 

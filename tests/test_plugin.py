@@ -13,8 +13,8 @@ def test_opt_in_and_public_settings():
     assert plugin.serve_config({'USE_SWIFTHEAD': '0', 'SWIFTHEAD_ENABLED': '1'}) is None
     assert plugin.serve_config({'SWIFTHEAD_ENABLED': '1'})['method'] == 'swifthead'
     cfg = plugin.serve_config({'USE_SWIFTHEAD': '1', 'SWIFTHEAD_MODE': 'both',
-                               'SWIFTHEAD_BITS': '1.25', 'SWIFTHEAD_DRAFT_CANDIDATES': '64'})
-    assert (cfg['method'], cfg['bits'], cfg['draft_bits']) == ('swifthead-both', 1.25, 2.)
+                               'SWIFTHEAD_BITS': '2', 'SWIFTHEAD_DRAFT_CANDIDATES': '64'})
+    assert (cfg['method'], cfg['bits'], cfg['draft_bits']) == ('swifthead-both', 2., 2.)
     assert (cfg['candidates'], cfg['draft_candidates'], cfg['temperature']) == (128, 64, 0.)
     assert (cfg['target_coarse_backend'], cfg['draft_coarse_backend']) == ('unified', 'unified')
     assert (cfg['selector'], cfg['draft_selector']) == ('tune', 'tune')
@@ -48,8 +48,8 @@ def test_register_preserves_benchmark_contract_and_serving_opt_in(monkeypatch):
         plugin.register()
         cfg = adapter.register.call_args.args[0]
         assert cfg['serving']
+        assert (cfg['bits'], cfg['draft_bits']) == (1.25, 2.)
         for role in ('', 'draft_'):
-            assert cfg[f'{role}bits'] == 2
             assert cfg[f'{role}candidates'] == 128
         assert (cfg['target_coarse_backend'], cfg['draft_coarse_backend']) == ('unified', 'unified')
         assert (cfg['selector'], cfg['draft_selector']) == ('tune', 'tune')

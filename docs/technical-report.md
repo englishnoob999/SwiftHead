@@ -22,7 +22,7 @@ $$
 
 The positive scales $a_P$ and $b_P$ are per vocabulary row and per input channel, respectively. Each $Q_P$ entry is a signed odd level in $\{-(2^b-1),\ldots,-1,1,\ldots,2^b-1\}$ with step two. The default fit alternates scale updates and quantization under squared reconstruction error. Both scales are stored in FP16, and the final codes are computed using the rounded scales. Fractional 1.125-, 1.25-, and 1.5-bit configurations assign 12.5%, 25%, and 50% of input channels to a 2-bit partition and the rest to a 1-bit partition. The default ranking uses the squared residual of a binary fit. Each partition is fitted independently, and its coarse score contribution is added at inference. Integer 1-, 2-, and 3-bit presets are also available.
 
-The default serving budget is 128 candidates per rank with a nominal 2-bit projection. Packed kernels use bit-plane storage. The measured Humming path uses a wide encoding with 3-bit storage for the nominal 2-bit representation and FP8 activations. Both configurations retain the original FP16 head for rescoring. The nominal bit width describes the quantizer levels, while resident memory includes FP16 weights, scales, and auxiliary layouts. [Quantization implementation](../quantization.py) · [Humming](https://github.com/vllm-project/humming)
+The default serving budget is 128 candidates per rank, with nominal 1.25-bit target and 2-bit draft projections. The reported HTTP serving runs used the earlier 2-bit target presets. Packed kernels use bit-plane storage. The measured Humming path uses a wide encoding with 3-bit storage for the nominal 2-bit representation and FP8 activations. Both configurations retain the original FP16 head for rescoring. The nominal bit width describes the quantizer levels, while resident memory includes FP16 weights, scales, and auxiliary layouts. [Quantization implementation](../quantization.py) · [Humming](https://github.com/vllm-project/humming)
 
 ### 2.2 Selection, rescoring, and CUDA Graphs
 
@@ -125,7 +125,7 @@ The archived TP1 autoregressive run evaluated a **128-question subset of the GSM
 | 8 | 86.72% | 87.50% | 120/128 |
 | 16 | 87.50% | 87.50% | 127/128 |
 
-End-to-end task accuracy for the current 2-bit TP2 EAGLE3 serving configuration remains unevaluated. [Paired GSM8K counts](data/archived-gsm8k-paired.csv) · [Accuracy and unparsed counts](data/archived-gsm8k.csv)
+End-to-end task accuracy for the TP2 EAGLE3 serving configurations remains unevaluated. [Paired GSM8K counts](data/archived-gsm8k-paired.csv) · [Accuracy and unparsed counts](data/archived-gsm8k.csv)
 
 ## 5. Limits of the results
 

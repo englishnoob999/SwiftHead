@@ -29,7 +29,7 @@ For EAGLE3, set `USE_SWIFTHEAD=1 SWIFTHEAD_MODE=both` and add the following argu
 | --- | --- | --- |
 | `USE_SWIFTHEAD` | `0` | `0`, `1`. Takes precedence over the earlier `SWIFTHEAD_ENABLED` spelling |
 | `SWIFTHEAD_MODE` | `target` | `target`, `draft`, `both` |
-| `SWIFTHEAD_BITS`, `SWIFTHEAD_DRAFT_BITS` | `2` | `1`, `1.125`, `1.25`, `1.5`, `2`, `3` |
+| `SWIFTHEAD_BITS`, `SWIFTHEAD_DRAFT_BITS` | `1.25` / `2` | `1`, `1.125`, `1.25`, `1.5`, `2`, `3` |
 | `SWIFTHEAD_CANDIDATES`, `SWIFTHEAD_DRAFT_CANDIDATES` | `128` | Positive candidate count per rank |
 | `SWIFTHEAD_COARSE_BACKEND`, `SWIFTHEAD_DRAFT_COARSE_BACKEND` | `unified` | `packed`, `auto`, `humming`, `unified`, `compact` |
 | `SWIFTHEAD_SELECTOR`, `SWIFTHEAD_DRAFT_SELECTOR` | `tune` | Existing selector names, including `radix`, `tune`, `tune-local` |

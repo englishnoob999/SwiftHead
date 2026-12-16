@@ -60,6 +60,7 @@ PY
 
   CUDA_VISIBLE_DEVICES="$devices" USE_SWIFTHEAD="$enabled" \
     SWIFTHEAD_MODE="$mode" SWIFTHEAD_MAX_HEAD_ROWS="$head_rows" \
+    SWIFTHEAD_BITS=2 SWIFTHEAD_DRAFT_BITS=2 \
     vllm serve "${args[@]}"
 }
 

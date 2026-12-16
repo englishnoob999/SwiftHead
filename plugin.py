@@ -36,7 +36,7 @@ def serve_config(env):
     widths = tuple(f'{bits:g}' for bits in SUPPORTED_BITS) + ('1.0', '2.0', '3.0')
     return dict(
         method=method, serving=True, temperature=0., top_k=1, top_p=1.,
-        bits=float(_choice(env, 'BITS', '2', widths)),
+        bits=float(_choice(env, 'BITS', '1.25', widths)),
         draft_bits=float(_choice(env, 'DRAFT_BITS', '2', widths)),
         candidates=_positive_int(env, 'CANDIDATES', 128),
         draft_candidates=_positive_int(env, 'DRAFT_CANDIDATES', 128),
