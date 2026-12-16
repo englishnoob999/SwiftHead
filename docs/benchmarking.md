@@ -112,4 +112,4 @@ CUDA_VISIBLE_DEVICES=0 python -m swifthead.benchmarks.profile_humming_epilogue \
 python scripts/report_selector.py results/humming-target --all
 ```
 
-The [technical report](technical-report.md) documents which results are directly comparable. The [research guide](../RESEARCH.md) describes candidate-recall evaluation, bit-width sweeps, and task scoring.
+The [technical report](technical-report.md) documents which results are directly comparable.

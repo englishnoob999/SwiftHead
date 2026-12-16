@@ -4,7 +4,7 @@ SwiftHead registers as the `swifthead_live` general plugin on vLLM 0.34.0. Insta
 
 ## Start a server
 
-In the Compose `swifthead` container, start the target plugin on one GPU. The default Unified backend requires a compatible Humming installation. Use the same cached Qwen3 model and CUDA environment as [the benchmark guide](../EXPERIMENTS.md). After replacing an older copy, run `docker compose up -d --force-recreate swifthead` to refresh the installed plugin entry point.
+In the Compose `swifthead` container, start the target plugin on one GPU. The default Unified backend requires a compatible Humming installation. Use the cached Qwen3 checkpoint from the [benchmark guide](benchmarking.md#checkpoints). Set `HF_CACHE_DIR` to the host Hugging Face cache directory and run `docker compose up -d swifthead` followed by `docker compose exec swifthead bash`.
 
 ```bash
 export MODEL="$HF_HUB_CACHE/models--JunHowie--Qwen3-8B-GPTQ-Int4/snapshots/f08c8ea5f60e1fe34ff4a45edb58e8ca958560c3"

@@ -52,5 +52,4 @@ On a **128-question subset of the GSM8K test set**, the archived TP1 greedy run 
 - [Serving and configuration](docs/vllm-plugin.md)
 - [Benchmark commands and measurement protocol](docs/benchmarking.md)
 - [Technical report](docs/technical-report.md)
-- [Research tools and historical experiments](RESEARCH.md)
 - [Source provenance and dependencies](PROVENANCE.md)
