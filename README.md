@@ -60,20 +60,6 @@ The offline sweep used **512 candidates** on **2,048 held-out decode rows**. Rec
 
 Every configuration shown matched the dense head's top-1 token on all 2,048 fixed input rows after FP16 rescoring. [Full candidate-budget sweep](docs/data/archived-top100-recall.csv)
 
-### GSM8K accuracy by batch size
-
-This earlier evaluation used a **128-question subset** of the GSM8K test set, TP1 greedy decoding, and **1.25-bit SwiftHead with 256 candidates**.
-
-| Batch size | Stock accuracy | SwiftHead accuracy |
-| ---: | ---: | ---: |
-| 1 | 87.50% | 87.50% |
-| 2 | 86.72% | 87.50% |
-| 4 | 87.50% | 87.50% |
-| 8 | 86.72% | 87.50% |
-| 16 | 87.50% | 87.50% |
-
-[Subset accuracy and counts](docs/data/archived-gsm8k.csv) · [Full-test result](#gsm8k-full-test-results)
-
 ## Project documentation
 
 - [Serving and configuration](docs/vllm-plugin.md)
