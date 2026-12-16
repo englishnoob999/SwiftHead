@@ -45,9 +45,34 @@ The older L40S in-process EAGLE3 benchmark used shorter prompts and 128 output t
 
 ## Output quality
 
-On 2,048 held-out decode rows, the archived 2-bit head with 512 candidates and uniform fitting recovered **99.61%** of the dense head's top-100 candidates on average. It retained all 100 on **93.85%** of rows and matched the dense head's top-1 token on **2,048 of 2,048** rows after rescoring. [Candidate recall sweep](docs/data/archived-top100-recall.csv)
+### Top-100 candidate retrieval by bit width
 
-On a **128-question subset of the GSM8K test set**, the archived TP1 greedy run with 1.25-bit SwiftHead and 256 candidates achieved **87.50% accuracy** at each of five batch sizes. Stock vLLM achieved **86.72–87.50%** on the same subset. [GSM8K accuracy and counts](docs/data/archived-gsm8k.csv)
+The offline sweep used **512 candidates** on **2,048 held-out decode rows**. Recall@100 is the average share of the dense FP16 head's top 100 recovered. Full-100 is the share of rows that retained all 100.
+
+| Bits | Recall@100 (uniform) | Full-100 (uniform) | Recall@100 (RMSNorm) | Full-100 (RMSNorm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.0 | 94.20% | 9.72% | 94.34% | 9.72% |
+| 1.125 | 96.19% | 16.80% | 98.42% | 45.26% |
+| **1.25** | **96.95%** | **24.02%** | **98.84%** | **58.50%** |
+| 1.5 | 98.06% | 41.06% | 99.29% | 77.49% |
+| 2.0 | 99.61% | 93.85% | 99.66% | 94.63% |
+| 3.0 | 99.84% | 99.07% | 99.93% | 99.12% |
+
+Every configuration shown matched the dense head's top-1 token on all 2,048 fixed input rows after FP16 rescoring. [Full candidate-budget sweep](docs/data/archived-top100-recall.csv)
+
+### GSM8K accuracy by batch size
+
+This earlier evaluation used a **128-question subset** of the GSM8K test set, TP1 greedy decoding, and **1.25-bit SwiftHead with 256 candidates**.
+
+| Batch size | Stock accuracy | SwiftHead accuracy |
+| ---: | ---: | ---: |
+| 1 | 87.50% | 87.50% |
+| 2 | 86.72% | 87.50% |
+| 4 | 87.50% | 87.50% |
+| 8 | 86.72% | 87.50% |
+| 16 | 87.50% | 87.50% |
+
+[Subset accuracy and counts](docs/data/archived-gsm8k.csv) · [Full-test result](#gsm8k-full-test-results)
 
 ## Project documentation
 
