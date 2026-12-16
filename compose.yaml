@@ -1,0 +1,37 @@
+services:
+  swifthead:
+    container_name: swifthead
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.34.0}
+    entrypoint: ["/bin/bash", "/workspace/entrypoint.sh"]
+    command: ["sleep", "infinity"]
+    working_dir: /workspace
+    ipc: host
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      HF_HOME: /cache/huggingface
+      HF_HUB_CACHE: /cache/huggingface/hub
+      TRITON_CACHE_DIR: /cache/triton
+      TORCH_EXTENSIONS_DIR: /cache/torch_extensions
+      PIP_CACHE_DIR: /cache/pip
+      MAX_JOBS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MODEL: ${MODEL:-JunHowie/Qwen3-8B-GPTQ-Int4}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - .:/workspace
+      - type: bind
+        source: ${HF_CACHE_DIR:-${HOME}/.cache/huggingface}
+        target: /cache/huggingface
+        bind:
+          create_host_path: false
+      - ./cache/runtime/triton:/cache/triton
+      - ./cache/runtime/torch_extensions:/cache/torch_extensions
+      - ./cache/runtime/pip:/cache/pip
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0,1"]
+              capabilities: [gpu]

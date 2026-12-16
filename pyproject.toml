@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swifthead"
+version = "0.4.0.dev0"
+description = "Approximate low-bit language model head and compact sampler"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch", "safetensors", "huggingface-hub"]
+
+[project.scripts]
+swifthead-prepare = "swifthead.assets:main"
+swifthead-bench = "swifthead.benchmarks.run:main"
+swifthead-report = "swifthead.benchmarks.report:main"
+swifthead-capture = "swifthead.benchmarks.capture:main"
+swifthead-evaluate = "swifthead.benchmarks.evaluate:main"
+
+[project.entry-points."vllm.general_plugins"]
+swifthead_capture = "swifthead.benchmarks.capture:register"
+swifthead_live = "swifthead.plugin:register"
+
+[tool.setuptools]
+packages = ["swifthead", "swifthead.benchmarks", "swifthead.kernels"]
+package-dir = {swifthead = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"swifthead.kernels" = ["*.cu"]

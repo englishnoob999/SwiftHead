@@ -1,0 +1,6 @@
+batch_size,paired_questions,stock_correct,swifthead_correct,identical_generated_token_sequences
+1,128,112,112,128
+2,128,111,112,119
+4,128,112,112,124
+8,128,111,112,120
+16,128,112,112,127
